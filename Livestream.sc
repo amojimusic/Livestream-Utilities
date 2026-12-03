@@ -5838,7 +5838,7 @@ Livestream42_2 : Livestream {
 					sig = Limiter.ar(sig, 1.0) * 0.725;
 					sig = sig * 0.5;
 					sig = sig * 0.685;
-					sig = sig * 0.45;
+					sig = sig * 0.45 * 1.5;
 					SendReply.ar(Impulse.ar(0.3), '/lead2', sig);
 					Out.ar(\out.kr(0), sig * 0.1);
 					Out.ar(0, sig * 0.9);
@@ -5866,7 +5866,7 @@ Livestream42_2 : Livestream {
 
 					sig = sig * 0.5;
 					sig = sig * 0.5;
-					sig = sig * 0.45;
+					sig = sig * 0.45 * 1.5;
 					SendReply.ar(Impulse.ar(0.3), '/lead', sig);
 					Out.ar(\out.kr(0), sig) * 0.5;
 					Out.ar(~reverb, sig * 0.15);
@@ -5911,7 +5911,7 @@ Livestream42_2 : Livestream {
 					sig = Pan2.ar(sig, \pan.kr(0));
 					sig = sig * 0.5;
 					sig = sig * 0.5;
-					sig = sig * 0.45;
+					sig = sig * 0.45 * 1.5;
 					Out.ar(\out.kr(0), sig);
 				}).add;
 				);
@@ -5927,7 +5927,7 @@ Livestream42_2 : Livestream {
 					sig = Pan2.ar(sig, \pan.kr(0.0)) * 0.7;
 					sig = sig * 0.5;
 					sig = sig * 0.5;
-					sig = sig * 0.45;
+					sig = sig * 0.45 * 1.75;
 					Out.ar(\out.kr(0), sig);
 				}).add;
 				);
@@ -5942,7 +5942,7 @@ Livestream42_2 : Livestream {
 					sig = Pan2.ar(sig, \pan.kr(0.0)) * 0.4;
 					sig = sig * 0.5;
 					sig = sig * 0.35;
-					sig = sig * 0.45;
+					sig = sig * 0.45 * 1.5;
 					Out.ar(\out.kr(0), sig);
 				}).add;
 				);
@@ -6062,7 +6062,7 @@ Livestream42_2 : Livestream {
 				Pdef(\kick, Pbind(
 					\instrument, Pseq(kickArray, inf),
 					\dur, drumDur,
-					\mul, 0.8 * 1.15 * 1.5,
+					\mul, 0.8 * 1.15,
 					\out, [Pseq([~main, ~main, ~main, ~reverb, ~main, ~main, ~distortion, ~main, ~main, ~reverb, ~distortion, ~main, ~main, ~distortion, ~main, ~reverb], inf), Pseq([~main, ~main, ~main, ~reverb, ~main, ~main, ~distortion, ~main, ~main, ~reverb, ~distortion, ~main, ~main, ~distortion, ~main, ~reverb], inf), Pseq([~main, ~main, ~main, ~distortion, ~main, ~main, ~reverb, ~main, ~main, ~distortion, ~reverb, ~main, ~main, ~reverb, ~main, ~distortion], inf), Pseq([~main, ~reverb, ~main, ~distortion, ~main, ~main, ~reverb, ~main, ~main, ~distortion, ~reverb, ~main, ~main, ~reverb, ~main, ~distortion], inf), ~main].choose,
 					\pan, [Pseq([0, 0, 0, -1, 0, 0, 0.3, 0, 0, 0.5, 0, 0, 0.5, 0, 1, 0, Pwhite(-0.3, 0.3, 16)], inf), 0].choose * rrand(0.0, 0.9)
 				));
@@ -6070,7 +6070,7 @@ Livestream42_2 : Livestream {
 				Pdef(\snare, Pbind(
 					\instrument, Pseq(snareArray, inf),
 					\dur, drumDur,
-					\mul, 0.72 * 1.15 * 1.5,
+					\mul, 0.72 * 1.15,
 					\pan, Pseq([-0.4, -0.3, -0.3, 0, 0, 0.2, 0.2, 0.2, 0.2, 0.2], inf),
 					\out, ~main
 				));
@@ -6079,7 +6079,7 @@ Livestream42_2 : Livestream {
 				Pdef(\snare2, Pbind(
 					\instrument, Pseq(snare2Array, inf),
 					\dur, drumDur,
-					\mul, 0.95 * 1.15 * 1.5,
+					\mul, 0.95 * 1.15,
 					\pan, Pwhite(-1.0, 1.0, inf) * rrand(0.0, 1.0),
 					\out, ~distortion
 				));
@@ -6089,7 +6089,7 @@ Livestream42_2 : Livestream {
 					\instrument, Pseq(hatArray, inf),
 					\dur, drumDur * [Pseq([0.33, 0.33, 0.34], inf) * 2, 0.4, 0.5, 1, 1, 1, 2].choose,
 					\dec, Pseq([0.1, 0.2, 0.025, 0.9, 0.025, 0.05, 0.1, 0.2, 0.4, 0.025, 0.1], inf),
-					\mul, 0.35 * 1.15 * 1.75,
+					\mul, 0.35 * 1.15,
 					\pan, Pseq([-0.3, 0, 0, 0.4, 0.4, 0.5, -0.8], inf),
 					\out, ~reverb
 				));
@@ -6114,7 +6114,7 @@ Livestream42_2 : Livestream {
 					\dec, 2.5 * tSig,
 					\freq, Pseq([chords[0][0], chords[1][0], chords[2][0], chords[3][0]], inf) * 0.5,
 					\mmul, Pwhite(0.01, 5.5, inf),
-					\mul, 0.2,
+					\mul, 0.06,
 					\am, 0.4,
 					\pan, 0,
 					\out, ~main
@@ -6145,7 +6145,7 @@ Livestream42_2 : Livestream {
 					\dur, drumDur,
 					\atk, Pwhite(0.001, 0.025, inf),
 					\dec, Pwhite(0.05, 0.35, inf),
-					\mul, 0.65 * 1.5,
+					\mul, 0.65,
 					\out, ~reverb,
 					\pan, Pwhite(-0.5, 0.5, inf),
 				));
